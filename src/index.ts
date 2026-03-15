@@ -1,27 +1,42 @@
-import { BasePlugin, PluginManifest, PluginTool } from "@phantasy/core";
+import { BasePlugin, type PluginTool } from "@phantasy/agent/plugins";
 
-export class UreplicateUmediaPlugin extends BasePlugin {
-  readonly name = "replicate-media";
-  readonly version = "1.0.0";
+export class ReplicateMediaPlugin extends BasePlugin {
+  name = "replicate-media";
+  version = "2.0.0";
+  description = "Replicate media-generation integration plugin for Phantasy.";
 
-  getManifest(): PluginManifest {
-    return {
-      name: this.name,
-      version: this.version,
-      description: "replicate-media plugin for Phantasy",
-      author: "Phantasy",
-      license: "BUSL-1.1",
-      repository: "https://github.com/phantasy-bot/plugin-replicate-media",
-    };
-  }
+  protected displayName = "Replicate Media";
+  protected category = "media";
+  protected tags = ["replicate","media","generation","images"];
+  protected permissions = ["internet"];
+  protected workspace = "site" as const;
+  protected extensionKind = "capability" as const;
+  protected adminSurface =   {
+    "tabId": "replicate-media",
+    "label": "Replicate Media",
+    "section": "site",
+    "workspace": "site",
+    "kind": "generic",
+    "keywords": [
+      "replicate",
+      "media",
+      "generation",
+      "images"
+    ]
+  } as const;
+  protected configSchema =   {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  };
 
   getTools(): PluginTool[] {
     return [];
   }
-
-  async initialize(): Promise<void> {
-    console.log("[UreplicateUmediaPlugin] Initialized");
-  }
 }
 
-export default UreplicateUmediaPlugin;
+export default ReplicateMediaPlugin;

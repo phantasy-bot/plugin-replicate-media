@@ -1,0 +1,21 @@
+{
+  "name": "@phantasy/plugin-replicate-media",
+  "version": "2.0.0",
+  "description": "Replicate media-generation integration plugin for Phantasy.",
+  "displayName": "Replicate Media",
+  "workspace": "site",
+  "extensionKind": "capability",
+  "adminSurface": {
+    "tabId": "replicate-media",
+    "label": "Replicate Media",
+    "section": "site",
+    "workspace": "site",
+    "kind": "generic",
+    "keywords": [
+      "replicate",
+      "media",
+      "generation",
+      "images"
+    ]
+  }
+}
